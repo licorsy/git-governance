@@ -15,9 +15,10 @@ name: Release integrity
 # here. Shipping a check is not running one, which is the whole reason this
 # file exists rather than another entry in a register.
 #
-# Scheduled, never on push to `main`: tagging happens *after* the merge, so a
-# push-triggered run would fail on every release by construction and train
-# everyone to ignore it.
+# Scheduled plus `release: published`, never on push to `main`: tagging happens
+# *after* the merge, so a push-triggered run would fail on every release by
+# construction and train everyone to ignore it. The release event fires once
+# the tags are in place.
 
 on:
   schedule:
@@ -25,6 +26,9 @@ on:
     # open-ended, so latency in hours is fine — what matters is that it is
     # bounded at all.
     - cron: '31 6 * * *'
+  # Also at the end of each release, once the tags are in place.
+  release:
+    types: [published]
   workflow_dispatch: {}
 
 jobs:
