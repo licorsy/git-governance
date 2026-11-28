@@ -242,6 +242,7 @@ or private.
   push-triggered exception to this repo's push-off, quota-conscious Actions
   convention, since Scorecard needs those triggers to produce a fresh score.
 - `.github/workflows/release-integrity.yml` — a second, differently-shaped
-  exception (not scaffolded into target repos): runs on a daily `schedule`
-  plus `workflow_dispatch`, catching floating-tag drift without waiting for
-  a promotion PR to surface it.
+  exception (not scaffolded into target repos): runs on a daily `schedule`,
+  on `release: published` (once the tags are in place) and on
+  `workflow_dispatch`, catching floating-tag drift without waiting for a
+  promotion PR to surface it.
