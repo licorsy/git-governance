@@ -18,8 +18,11 @@
 # nothing to drift out of sync. Never overwrites a file that already exists
 # in the target; it warns and skips so you can merge by hand.
 #
-# `.claude/settings.json` declares `enabledPlugins`, so plugin availability
-# belongs to the repository rather than to each developer's local config. It
+# `.claude/settings.json` declares `enabledPlugins`, and `extraKnownMarketplaces`
+# for each of them (key = the marketplace name after the `@`), so plugin
+# availability belongs to the repository rather than to each developer's
+# local config: once the folder is trusted, Claude Code knows where the
+# marketplaces live even on a machine that never registered them. It
 # is copied like the rest, which means it names BOTH git-governance and its
 # docs-governance companion — that is this plugin's dogfooded pairing, and a
 # repository that wants only one should trim the copy after scaffolding. The
