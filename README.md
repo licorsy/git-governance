@@ -226,8 +226,12 @@ or private.
   scaffolded into target repos); it's what `pr-checks.yml`'s shared
   `docs-governance` job checks for, via its step-level guard condition.
 - `.claude/settings.json` — enables this repo's own plugins for its Claude
-  Code sessions; scaffolded into target repos, but only as a file
-  `init-governance.sh` won't overwrite if one already exists there.
+  Code sessions and declares their marketplaces (`extraKnownMarketplaces`,
+  `github: licorsy/<plugin>`), so a fresh clone, another contributor or a
+  new machine can resolve them once the folder is trusted, without
+  registering the marketplaces by hand first; scaffolded into target repos,
+  but only as a file `init-governance.sh` won't overwrite if one already
+  exists there.
 - `.markdownlint.yaml` — present for editor/manual `markdownlint` use; not
   wired into `.pre-commit-config.yaml` or any workflow yet.
 - `.claude-plugin/plugin.json` — this plugin's manifest and **version file**:
