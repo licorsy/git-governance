@@ -182,7 +182,8 @@ marketplace).
 1. Install the plugin (see above) in the target repo's Claude Code session.
 2. Run `/git-check` — it detects what's missing and, with your confirmation,
    scaffolds `AGENTS.md`, `CLAUDE.md`, `.pre-commit-config.yaml`,
-   `.github/workflows/pr-checks.yml`, and `.claude/settings.json` via
+   `.github/workflows/pr-checks.yml`, `.github/dependabot.yml`, and
+   `.claude/settings.json` via
    `scripts/init-governance.sh`. No existing file is ever overwritten, which
    matters most in two places: a repository that already declares its own
    `enabledPlugins` keeps them, and one that already has a **full** `CLAUDE.md`
