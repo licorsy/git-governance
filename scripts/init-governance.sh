@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Scaffolds this plugin's governance files into a target repository:
 #   AGENTS.md, CLAUDE.md, .pre-commit-config.yaml,
-#   .github/workflows/pr-checks.yml, .claude/settings.json
+#   .github/workflows/pr-checks.yml, .github/dependabot.yml, .claude/settings.json
+#
+# `.github/dependabot.yml` keeps the SHA-pinned third-party actions in the
+# scaffolded pr-checks.yml current (monthly, one grouped PR into develop).
 #
 # AGENTS.md carries the policy; CLAUDE.md is a thin `@AGENTS.md` import. Both
 # are copied, because Claude Code loads CLAUDE.md while every other agent reads
@@ -46,6 +49,7 @@ FILES=(
   "CLAUDE.md"
   ".pre-commit-config.yaml"
   ".github/workflows/pr-checks.yml"
+  ".github/dependabot.yml"
   ".claude/settings.json"
 )
 

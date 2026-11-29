@@ -3,7 +3,7 @@ title: "git-governance"
 doc_type: instruction
 description: "Git branch, commit, and merge policy for this repository and for every repository this plugin is scaffolded into: the branch flow and prefix taxonomy, Conventional Commits, the autonomous-to-develop and human-gated-to-staging/main permission model, per-branch merge methods and branch lifecycle, the local and remote validation layers, and how companion plugins compose with it."
 status: active
-version: "2.6.0"
+version: "2.7.0"
 created: 2026-07-30
 updated: 2026-11-28
 language: en
@@ -256,7 +256,8 @@ nothing keeping the next edit from re-breaking it.
    `claude plugin install git-governance@git-governance` in the target repo.
 2. Run `/git-check` — it reports what's missing and, with confirmation,
    scaffolds this file plus `CLAUDE.md`, `.pre-commit-config.yaml`,
-   `.github/workflows/pr-checks.yml`, and `.claude/settings.json` via
+   `.github/workflows/pr-checks.yml`, `.github/dependabot.yml`, and
+   `.claude/settings.json` via
    `scripts/init-governance.sh`. It never overwrites a file that already
    exists in the target repo — which matters most for `.claude/settings.json`,
    since a repository that already declares its own `enabledPlugins` keeps
