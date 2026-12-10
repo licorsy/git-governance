@@ -28,6 +28,15 @@ Every work branch follows `<prefix>/<id>-<short-description>`:
 
 `<id>` is the issue/task number, or a short descriptive slug when there isn't one. A scheduled routine branch (when the repo has automated routines) may use `<routine>/<YYYY-MM-DD>-<HHMM>` instead of the taxonomy above — a date-based name, not a topic-based one. `<routine>` is repo-specific (e.g. `nightly-sync`); `/git-check` and `/prepare-merge-develop` validate an existing branch name against the closed six-prefix list above and will report a routine branch as **Needs attention** — that's expected, not a defect, since routines are declared per repo, not by this plugin. (`/create-feature` only validates the prefix *argument* it's given, defaulting silently to `feat` rather than reporting a status, so it doesn't apply here.)
 
+## Parallel sessions
+
+Two agent sessions open in the same folder share one working tree, index and `HEAD`: each sees the other's changes as its own, and one session switching branches moves the other. Separate branches don't fix that, because there is one `HEAD` per folder.
+
+- Before creating or switching a branch, run `git worktree list` and `git status --short`. Another active worktree, a change this session didn't make, or a branch that changed under you means another session may be at work: say so and recommend a worktree.
+- One branch per session. A worktree only when there is a second simultaneous session: `git fetch origin develop`, then `git worktree add ../<repo>-<topic> -b <branch> --no-track origin/develop`, opened in its own editor window.
+- Stage explicit paths (`git add <files>`), never `git add -A` or `git add .`.
+- Remove the worktree when its branch is merged. A lone session doesn't use one.
+
 ## Commit message format
 
 Every commit follows [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`.
