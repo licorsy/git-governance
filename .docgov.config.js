@@ -79,7 +79,7 @@ module.exports = {
       // only reports is decoration — the drift it was added for happens anyway.
       // This also makes the rule run under `--changed`, so a pre-commit docgov
       // hook would catch it; that hook is commented out in this repository's
-      // .pre-commit-config.yaml, so here CI (ci-docs) is what catches it.
+      // .pre-commit-config.yaml, so here CI (the docs-governance job of pr-checks.yml) is what catches it.
       shadow: false,
       scope_dirs: ['agents', 'commands'],
       entries: [
