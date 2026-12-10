@@ -3,7 +3,7 @@ title: "git-governance"
 doc_type: instruction
 description: "Git branch, commit, and merge policy for this repository and for every repository this plugin is scaffolded into: the branch flow and prefix taxonomy, Conventional Commits, the autonomous-to-develop and human-gated-to-staging/main permission model, per-branch merge methods and branch lifecycle, the local and remote validation layers, and how companion plugins compose with it."
 status: active
-version: "2.8.0"
+version: "2.8.1"
 created: 2026-07-30
 updated: 2026-12-10
 language: en
@@ -246,15 +246,13 @@ copies identical:
 - A command's behavior → owned by that command's own file only.
 - A script's contract → owned by that script's header comment only.
 
-This repo uses `docs-governance` (see "Companion plugins" above) to catch
-restatement drift mechanically where it can: `.docgov.config.js` declares
-three `facts` entries — the taxonomy list, the CI guard's clause count, and
-the per-branch merge-method policy — plus a `fragment_sync` entry for the
-branch-flow diagram duplicated verbatim from this file into `README.md`. If
-an audit — human, `docgov`, or an LLM auditor — finds the same fact stated
-in 2+ files, the fix is to add or extend one of those config entries, not
-just correct the wording in place: correcting the wording alone leaves
-nothing keeping the next edit from re-breaking it.
+A repository that uses `docs-governance` (see "Companion plugins" above) catches
+restatement drift mechanically where it can, through the `facts` and
+`fragment_sync` entries of its own `.docgov.config.js`. If an audit — human,
+`docgov`, or an LLM auditor — finds the same fact stated in 2+ files, the fix is
+to add or extend one of those entries, not just correct the wording in place:
+correcting the wording alone leaves nothing keeping the next edit from
+re-breaking it.
 
 ## Replicating this setup into another repository
 
