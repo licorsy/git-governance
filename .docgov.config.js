@@ -68,11 +68,11 @@ module.exports = {
     },
 
     // ---- Phase 2: content rules ----
-    // These three facts pin the exact defects that already drifted more than
+    // These four facts pin the exact defects that already drifted more than
     // once in this repo's own history (see "Documentation ownership" in
     // AGENTS.md) — the 6-prefix branch taxonomy, the docs-governance CI
-    // job's 3-clause, step-level guard condition, and the per-branch merge
-    // methods.
+    // job's 3-clause, step-level guard condition, the per-branch merge
+    // methods, and the Conventional Commits type list.
     facts: {
       // Out of shadow mode: precision is proven. These entries have caught the
       // same class of drift repeatedly with no false positive, and a pin that
@@ -120,6 +120,25 @@ module.exports = {
             {
               file: '.github/workflows/pr-checks.yml',
               pattern: /github\.event_name == 'pull_request' &&[\s\S]*?hashFiles\('\.docgov\.config\.js'\) != '' &&[\s\S]*?hashFiles\('\.github\/workflows\/docs-governance\.yml'\) == ''/,
+            },
+          ],
+        },
+        {
+          id: 'commit-types',
+          value: 'feat, fix, docs, refactor, chore, test, perf, build, ci',
+          why: 'the list the commit-msg hook enforces and the three files that '
+            + 'tell an agent which types exist were kept in step by hand only '
+            + '(git-governance#83)',
+          required_in: [
+            { file: 'AGENTS.md', pattern: /`feat`, `fix`, `docs`, `refactor`, `chore`, `test`, `perf`, `build`, `ci`\./ },
+            { file: 'agents/git-governance-advisor.md', pattern: /`feat`, `fix`, `docs`, `refactor`, `chore`, `test`, `perf`, `build`, `ci`\./ },
+            {
+              file: 'commands/prepare-merge-develop.md',
+              pattern: /`feat\|fix\|docs\|refactor\|chore\|test\|perf\|build\|ci`/,
+            },
+            {
+              file: '.pre-commit-config.yaml',
+              pattern: /args:\n\s+- feat\n\s+- fix\n\s+- docs\n\s+- refactor\n\s+- chore\n\s+- test\n\s+- perf\n\s+- build\n\s+- ci\n(?!\s+- )/,
             },
           ],
         },

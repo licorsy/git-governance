@@ -208,6 +208,12 @@ marketplace).
 This plugin is designed to be replicated this way into any repository, public
 or private.
 
+**Changes do not propagate by themselves.** The script never overwrites, so a
+repository keeps the copy it received. When the `version` of this repository's
+`AGENTS.md` changes, open a pull request in each scaffolded repository that
+applies only the difference since its copy's `version`, keeps the sections that
+describe that repository, and sets the new `version`.
+
 ## Structure
 
 - `agents/git-governance-advisor.md` — the persona: branch taxonomy,
