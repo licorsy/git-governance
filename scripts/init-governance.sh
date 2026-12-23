@@ -19,7 +19,9 @@
 # Source of truth is this plugin's own root — the files here are dogfooded
 # by git-governance itself, not a separate templates/ copy, so there's
 # nothing to drift out of sync. Never overwrites a file that already exists
-# in the target; it warns and skips so you can merge by hand.
+# in the target; it warns and skips so you can merge by hand. That also means a
+# later change here never reaches an existing copy by itself: see README
+# ("Replicate into another repository").
 #
 # `.claude/settings.json` declares `enabledPlugins`, and `extraKnownMarketplaces`
 # for each of them (key = the marketplace name after the `@`), so plugin
